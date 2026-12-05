@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добродошао у Сврљиг</title>
+    <!-- Модерни Google фонтови -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <main class="container">
+        <!-- НОВИ ПОЧЕТНИ ЕКРАН: Добродошлица -->
+        <section id="ekran-dobrodoslica" class="card welcome-card">
+            <span class="badge">Срце југоисточне Србије</span>
+            <h1 class="hero-title">Добродошао у Сврљиг</h1>
+            <p class="subtitle">Место где почиње твоја нова прича, добра храна и прави домаћини.</p>
+            <button class="btn-primary-hero" onclick="prikaziSela()">
+                Изабери где желиш да живиш ✨
+            </button>
+        </section>
+
+        <!-- ЕКРАН 2: Избор села -->
+        <section id="ekran-sela" class="card hidden">
+            <h2>Општина Сврљиг</h2>
+            <p class="subtitle">Изабери село у ком желиш да наставиш свој живот:</p>
+            
+            <div id="lista-sela" class="grid-dugmici">
+                <!-- Дугмићи се генеришу преко JavaScript-а -->
+            </div>
+
+            <button class="btn-nazad secondary" onclick="vratiNaDobrodoslicu()">← Назад на почетну</button>
+        </section>
+
+        <!-- ЕКРАН 3: Погрешан избор села -->
+        <section id="ekran-greska" class="card hidden">
+            <div class="icon-circle error-bg">❌</div>
+            <h2 class="error-title">Погрешан одговор!</h2>
+            <p id="poruka-greske" class="message"></p>
+            <button class="btn-nazad" onclick="prikaziSela()">Пробај поново</button>
+        </section>
+<!-- Екран за Сливје -->
+<section id="ekran-slivje" class="card hidden">
+    <h2>Сливје</h2>
+    <div class="img-wrapper">
+        <img id="slivje-slika" src="peca12.jpg" alt="Сливје" class="sale-slika">
+    </div>
+    <p class="message highlight-msg">Усрећио си Петра! Ал какво имаш у Сливје вртај се</p>
+    <button type="button" class="btn-nazad btn-nazad-slivje">Назад</button>
+</section>
+<!-- Екран за Бучум -->
+<section id="ekran-bucum" class="card hidden">
+    <h2>Бучум</h2>
+    <div class="img-wrapper">
+        <img id="bucum-slika" src="acke.jpg" alt="Бучум" class="sale-slika">
+    </div>
+    <p class="message highlight-msg">Усрећио си Ацу! Али неће сигурно у рупу живиш</p>
+    <button type="button" class="btn-nazad btn-nazad-bucum">Назад</button>
+</section><!-- Екран за Извор -->
+<section id="ekran-izvor" class="card hidden">
+    <h2>Извор</h2>
+    <div class="img-wrapper">
+        <img id="izvor-slika" src="izvorac.jpg" alt="Извор" class="sale-slika">
+    </div>
+    <p class="message highlight-msg">Усрећио си Павла! Али он је небитан</p>
+    <button type="button" class="btn-nazad btn-nazad-izvor">Назад</button>
+</section>
+        <!-- ЕКРАН 4: Гулијан или Лозан -> Избор махале -->
+        <section id="ekran-mahale" class="card hidden">
+            <h2 class="success-title">Сале је срећан! 🎉</h2>
+            <div class="img-wrapper">
+                <img src="0-02-05-a52aee49a5c199568fa0fd50a62533ba1aa3583adaa045a2c99f59c42e41bb47_c2d9861f691b5a9a.jpg" alt="Сале у ресторану" class="sale-slika">
+            </div>
+            <p class="message">Одличан избор за село! Сада изабери у коју махалу хоћеш да купиш кућу:</p>
+            
+            <div id="lista-mahala" class="grid-dugmici mahale-grid">
+                <!-- Махале се генеришу преко JavaScript-а -->
+            </div>
+
+            <button class="btn-nazad secondary" onclick="prikaziSela()">← Назад на избор села</button>
+        </section>
+
+        <!-- ЕКРАН 5: Коначна реакција након избора махале -->
+        <section id="ekran-kraj" class="card hidden">
+            <h2 id="kraj-naslov"></h2>
+            <div class="img-wrapper">
+                <img id="kraj-slika" src="presrecan.jpg" alt="Сале реакција" class="sale-slika">
+            </div>
+            <p id="kraj-poruka" class="message highlight-msg"></p>
+            
+            <div class="kraj-akcije">
+                <button class="btn-nazad" onclick="nazadNaMahale()">Изабери другу махалу</button>
+                <button class="btn-nazad secondary" onclick="prikaziSela()">Назад на села</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
